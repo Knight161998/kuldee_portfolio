@@ -9,15 +9,18 @@
     padding: 20px 0;
 }
 
-.timeline::after {
-    content: '';
+/* Animated Line */
+.timeline-line {
     position: absolute;
     width: 2px;
-    background: var(--glass-border);
+    background: var(--primary-color);
     top: 0;
     bottom: 0;
     left: 50%;
-    margin-left: -1px;
+    transform: translateX(-50%);
+    transform-origin: top;
+    box-shadow: 0 0 10px var(--primary-color);
+    z-index: 0;
 }
 
 .timeline-item {
@@ -36,26 +39,44 @@
     left: 50%;
 }
 
-.timeline-item::after {
-    content: '';
+/* Pulsing Dot */
+.timeline-dot {
     position: absolute;
     width: 16px;
     height: 16px;
-    right: -8px;
-    background-color: var(--surface-color);
+    background-color: var(--bg-color);
     border: 2px solid var(--primary-color);
-    top: 24px;
     border-radius: 50%;
+    top: 24px;
     z-index: 1;
+    right: -8px;
+    box-shadow: 0 0 10px var(--primary-color);
+    animation: pulse 2s infinite;
 }
 
-.timeline-item:nth-child(even)::after {
+.timeline-item:nth-child(even) .timeline-dot {
     left: -8px;
+    right: auto;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 242, 255, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 242, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 242, 255, 0);
+    }
 }
 
 .timeline-content {
     position: relative;
     border-radius: 6px;
+    /* Card styles are handled by global .card class, but we can add specific overrides here */
 }
 
 .role-header h3 {
@@ -88,8 +109,9 @@
 }
 
 @media (max-width: 768px) {
-    .timeline::after {
+    .timeline-line {
         left: 31px;
+        transform: translateX(0);
     }
 
     .timeline-item {
@@ -102,11 +124,12 @@
         left: 0%;
     }
 
-    .timeline-item::after {
+    .timeline-dot {
         left: 23px;
+        right: auto;
     }
 
-    .timeline-item:nth-child(even)::after {
+    .timeline-item:nth-child(even) .timeline-dot {
         left: 23px;
     }
 }

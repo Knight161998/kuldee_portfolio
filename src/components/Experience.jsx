@@ -1,9 +1,15 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll } from 'framer-motion';
 import { FaBriefcase, FaCalendarAlt } from 'react-icons/fa';
 import './Experience.css';
 
 const Experience = () => {
+    const ref = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: ref,
+        offset: ["start end", "center center"]
+    });
+
     const experiences = [
         {
             id: 1,
@@ -23,7 +29,7 @@ const Experience = () => {
 
     return (
         <section id="experience" className="experience-section">
-            <div className="container">
+            <div className="container" ref={ref}>
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -34,16 +40,25 @@ const Experience = () => {
                 </motion.h2>
 
                 <div className="timeline">
+                    <motion.div
+                        className="timeline-line"
+                        style={{ scaleY: scrollYProgress }}
+                    />
                     {experiences.map((exp, index) => (
                         <motion.div
                             key={exp.id}
                             className="timeline-item"
-                            initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.2 }}
                         >
-                            <div className="timeline-content card">
+                            <div className="timeline-dot"></div>
+                            <motion.div
+                                className="timeline-content card"
+                                whileHover={{ scale: 1.03 }}
+                                transition={{ type: "spring", stiffness: 300 }}
+                            >
                                 <div className="role-header">
                                     <h3><FaBriefcase className="icon-small" /> {exp.role}</h3>
                                     <span className="company">{exp.company}</span>
@@ -52,7 +67,7 @@ const Experience = () => {
                                     <FaCalendarAlt className="icon-small" /> {exp.duration}
                                 </div>
                                 <p>{exp.description}</p>
-                            </div>
+                            </motion.div>
                         </motion.div>
                     ))}
                 </div>
